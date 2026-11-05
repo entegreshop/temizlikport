@@ -22,6 +22,68 @@
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen antialiased">
 
+  <!-- YÖNETİCİ GİRİŞ EKRANI (LOGIN VIEW) -->
+  <div id="admin-login-view" class="min-h-screen flex items-center justify-center p-6 relative overflow-hidden">
+    <div class="absolute inset-0 opacity-25 pointer-events-none bg-[radial-gradient(circle_at_25%_25%,#0284c7_0%,transparent_45%),radial-gradient(circle_at_75%_75%,#1d4ed8_0%,transparent_50%)]"></div>
+
+    <div class="w-full max-w-md rounded-3xl bg-slate-900/95 border border-slate-800 p-8 sm:p-10 shadow-2xl relative z-10 space-y-6">
+      <div class="text-center space-y-2">
+        <div class="h-14 w-14 mx-auto rounded-2xl bg-white flex items-center justify-center shadow-lg">
+          <img src="/images/temizlikport-icon.png" alt="TemizlikPort" class="h-10 w-auto object-contain" />
+        </div>
+        <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-400 font-mono text-[10px]">
+          🔒 YETKİLİ YÖNETİCİ GİRİŞİ
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold font-heading text-white">TEMİZLİK<span class="text-sky-400">PORT</span> Control Center</h1>
+        <p class="text-xs text-slate-400">Fiyatlandırma, Referans ve Dönüşüm Yönetim Paneli</p>
+      </div>
+
+      <form id="admin-login-form" onsubmit="handleAdminLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-mono text-slate-300 mb-1.5">Kullanıcı Adı</label>
+          <input
+            type="text"
+            id="login-username"
+            required
+            autocomplete="username"
+            placeholder="temizlikport"
+            class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm font-mono focus:border-sky-500 focus:outline-none"
+          />
+        </div>
+
+        <div>
+          <label class="block text-xs font-mono text-slate-300 mb-1.5">Yönetici Şifresi</label>
+          <input
+            type="password"
+            id="login-password"
+            required
+            autocomplete="current-password"
+            placeholder="••••••••••••"
+            class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm font-mono focus:border-sky-500 focus:outline-none"
+          />
+        </div>
+
+        <div id="login-error-box" class="hidden p-3 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-400 text-xs font-mono text-center">
+          Kullanıcı adı veya şifre hatalı!
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-3.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-sky-500/25 transition-all"
+        >
+          🔐 Yönetim Paneline Giriş Yap
+        </button>
+      </form>
+
+      <div class="pt-3 border-t border-slate-800 text-center">
+        <a href="/" class="text-xs font-mono text-slate-400 hover:text-white">← Ana Sayfaya Dön</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- YÖNETİM PANELİ ANA GÖRÜNÜMÜ (GİRİŞ YAPILINCA AÇILIR) -->
+  <div id="admin-dashboard-view" class="hidden">
+
   <!-- Header -->
   <header class="border-b border-slate-800 bg-slate-900/90 backdrop-blur-md sticky top-0 z-30">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
@@ -40,6 +102,9 @@
         </a>
         <button onclick="saveAllAdminConfig()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-mono text-xs font-bold shadow-lg shadow-emerald-600/25">
           💾 Tüm Ayarları Kaydet
+        </button>
+        <button onclick="logoutAdmin()" class="px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/30 border border-rose-500/30 text-rose-300 font-mono text-xs font-bold">
+          🚪 Çıkış Yap
         </button>
       </div>
     </div>
@@ -336,9 +401,35 @@
       </div>
     </div>
 
+    <!-- 5. YÖNETİCİ KULLANICI ADI & ŞİFRE GÜVENLİK AYARLARI -->
+    <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
+      <div class="border-b border-slate-800 pb-3">
+        <h2 class="text-base font-bold font-heading text-white">🔒 Yönetici Giriş Bilgileri (Kullanıcı Adı &amp; Şifre Değiştir)</h2>
+        <p class="text-xs text-slate-400">Yönetim paneli kullanıcı adınızı ve şifrenizi dilediğiniz zaman buradan güncelleyebilirsiniz.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-3 gap-4 items-end">
+        <div>
+          <label class="block text-xs font-mono text-slate-300 mb-1">Yönetici Kullanıcı Adı</label>
+          <input type="text" id="sec-admin-username" placeholder="temizlikport" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-white text-xs font-mono focus:border-sky-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-mono text-amber-400 mb-1">Yeni Yönetici Şifresi (En az 6 karakter)</label>
+          <input type="password" id="sec-admin-password" placeholder="Yeni şifrenizi yazın" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-white text-xs font-mono focus:border-amber-500 focus:outline-none" />
+        </div>
+        <div>
+          <button type="button" onclick="updateAdminCredentials()" class="w-full py-2.5 px-4 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-mono text-xs font-bold">
+            🔑 Giriş Bilgilerini Güncelle
+          </button>
+        </div>
+      </div>
+    </div>
+
   </main>
+  </div>
 
   <script>
+    let adminToken = sessionStorage.getItem('tp_admin_token') || '';
     let currentSettings = {};
     let currentTracking = {};
     let currentFrequencies = [];
@@ -347,6 +438,79 @@
     let currentRefsSettings = {};
     let currentRefs = [];
     let uploadedRefLogoBase64 = '';
+
+    function authHeaders(extra = {}) {
+      return {
+        'Authorization': `Bearer ${adminToken}`,
+        ...extra
+      };
+    }
+
+    async function handleAdminLogin(e) {
+      e.preventDefault();
+      const errBox = document.getElementById('login-error-box');
+      errBox.classList.add('hidden');
+      const username = document.getElementById('login-username').value.trim();
+      const password = document.getElementById('login-password').value.trim();
+
+      try {
+        const res = await fetch('/api/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+        const data = await res.json();
+        if (res.ok && data.success && data.token) {
+          adminToken = data.token;
+          sessionStorage.setItem('tp_admin_token', adminToken);
+          document.getElementById('login-password').value = '';
+          showAdminDashboard();
+        } else {
+          errBox.textContent = data.error || 'Kullanıcı adı veya şifre hatalı!';
+          errBox.classList.remove('hidden');
+        }
+      } catch (err) {
+        errBox.textContent = 'Sunucu bağlantı hatası!';
+        errBox.classList.remove('hidden');
+      }
+    }
+
+    function showAdminDashboard() {
+      document.getElementById('admin-login-view').classList.add('hidden');
+      document.getElementById('admin-dashboard-view').classList.remove('hidden');
+      loadAdminData();
+    }
+
+    async function logoutAdmin() {
+      try {
+        await fetch('/api/admin/logout', { method: 'POST', headers: authHeaders() });
+      } catch {}
+      adminToken = '';
+      sessionStorage.removeItem('tp_admin_token');
+      document.getElementById('admin-dashboard-view').classList.add('hidden');
+      document.getElementById('admin-login-view').classList.remove('hidden');
+    }
+
+    async function updateAdminCredentials() {
+      const username = document.getElementById('sec-admin-username').value.trim();
+      const password = document.getElementById('sec-admin-password').value.trim();
+      if (!username || password.length < 6) {
+        alert('Lütfen geçerli bir kullanıcı adı ve en az 6 karakterli yeni şifre girin.');
+        return;
+      }
+      const res = await fetch('/api/admin/credentials', {
+        method: 'POST',
+        headers: authHeaders({ 'Content-Type': 'application/json' }),
+        body: JSON.stringify({ username, password })
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        document.getElementById('sec-admin-password').value = '';
+        showToast('🔒 Yönetici kullanıcı adı ve şifresi başarıyla güncellendi!');
+      } else {
+        alert(data.error || 'Güncellenemedi.');
+      }
+    }
 
     function showToast(msg) {
       const t = document.getElementById('admin-toast');
@@ -369,9 +533,15 @@
     }
 
     async function loadAdminData() {
+      if (!adminToken) return;
+      const resReservationsResp = await fetch('/api/reservations', { headers: authHeaders() });
+      if (resReservationsResp.status === 401) {
+        logoutAdmin();
+        return;
+      }
       const [resReservations, resConfig] = await Promise.all([
-        fetch('/api/reservations').then(r => r.json()),
-        fetch('/api/services').then(r => r.json())
+        resReservationsResp.json(),
+        fetch('/api/services', { headers: authHeaders() }).then(r => r.json())
       ]);
 
       const reservations = resReservations.reservations || [];
@@ -382,6 +552,9 @@
       currentServices = resConfig.services || [];
       currentRefsSettings = resConfig.referencesSettings || { enabled: true, speed: 30 };
       currentRefs = resConfig.references || [];
+
+      const secUserEl = document.getElementById('sec-admin-username');
+      if (secUserEl) secUserEl.value = resConfig.adminUsername || 'temizlikport';
 
       // KPIs
       document.getElementById('kpi-total-res').textContent = reservations.length;
@@ -548,7 +721,7 @@
 
       const res = await fetch('/api/services', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: authHeaders({ 'Content-Type': 'application/json' }),
         body: JSON.stringify({
           settings: currentSettings,
           tracking: currentTracking,
@@ -559,6 +732,7 @@
           references: currentRefs
         })
       });
+      if (res.status === 401) return logoutAdmin();
       const data = await res.json();
       if (data.success) {
         showToast('✓ Tüm fiyatlandırma, Google Analytics/Ads, Meta CAPI ve özel kod ayarları kaydedildi!');
@@ -570,7 +744,7 @@
       await saveAllAdminConfig();
       const res = await fetch('/api/tracking/capi', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: authHeaders({ 'Content-Type': 'application/json' }),
         body: JSON.stringify({
           eventName: 'Lead',
           eventSourceUrl: window.location.origin,
@@ -602,13 +776,14 @@
 
       const res = await fetch('/api/references', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: authHeaders({ 'Content-Type': 'application/json' }),
         body: JSON.stringify({
           name,
           sector: (sectorEl.value || '').trim(),
           logoBase64: uploadedRefLogoBase64
         })
       });
+      if (res.status === 401) return logoutAdmin();
       const data = await res.json();
       if (data.success) {
         nameEl.value = '';
@@ -621,12 +796,17 @@
     }
 
     async function deleteReference(id) {
-      await fetch(`/api/references/${id}`, { method: 'DELETE' });
+      const res = await fetch(`/api/references/${id}`, { method: 'DELETE', headers: authHeaders() });
+      if (res.status === 401) return logoutAdmin();
       showToast('Referans banttan çıkarıldı.');
       loadAdminData();
     }
 
-    document.addEventListener('DOMContentLoaded', loadAdminData);
+    document.addEventListener('DOMContentLoaded', () => {
+      if (adminToken) {
+        showAdminDashboard();
+      }
+    });
   </script>
 </body>
 </html>

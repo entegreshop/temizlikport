@@ -10,9 +10,25 @@ const DATA_DIR = path.join(__dirname, 'data');
 const UPLOADS_DIR = path.join(DATA_DIR, 'uploads');
 const SERVICES_FILE = path.join(DATA_DIR, 'services.json');
 const RESERVATIONS_FILE = path.join(DATA_DIR, 'reservations.json');
+const activeAdminTokens = new Set();
 
 if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
 if (!fs.existsSync(UPLOADS_DIR)) fs.mkdirSync(UPLOADS_DIR, { recursive: true });
+
+function getAdminCredentials() {
+  const data = readJson(SERVICES_FILE, {});
+  const auth = data.adminAuth || {};
+  return {
+    username: auth.username || process.env.ADMIN_USERNAME || 'temizlikport',
+    password: auth.password || process.env.ADMIN_PASSWORD || 'Tp2026!Kurumsal'
+  };
+}
+
+function verifyAdmin(req) {
+  const authHeader = req.headers['authorization'] || '';
+  const token = authHeader.replace(/^Bearer\s+/i, '').trim();
+  return Boolean(token && activeAdminTokens.has(token));
+}
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -44,7 +60,7 @@ function sendJson(res, status, payload) {
     'Content-Type': 'application/json; charset=utf-8',
     'Access-Control-Allow-Origin': '*',
     'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type, x-publishable-api-key'
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization, x-publishable-api-key'
   });
   res.end(JSON.stringify(payload));
 }
@@ -176,6 +192,53 @@ const server = http.createServer(async (req, res) => {
     return sendJson(res, 200, { status: 'ok', platform: 'temizlikport.com', engine: 'Astro SSR + MedusaJS' });
   }
 
+  // 1b. Admin Authentication Endpoints (/api/admin/login, /api/admin/logout, /api/admin/credentials)
+  if (pathname === '/api/admin/login' && req.method === 'POST') {
+    try {
+      const body = await parseBody(req);
+      const inputUser = String(body.username || '').trim().toLowerCase();
+      const inputPass = String(body.password || '').trim();
+      const creds = getAdminCredentials();
+      const validUser = inputUser === creds.username.toLowerCase() || (creds.username === 'temizlikport' && inputUser === 'admin');
+
+      if (validUser && inputPass === creds.password) {
+        const token = crypto.randomBytes(24).toString('hex');
+        activeAdminTokens.add(token);
+        return sendJson(res, 200, { success: true, token, username: creds.username });
+      }
+      return sendJson(res, 401, { success: false, error: 'Kullanıcı adı veya şifre hatalı!' });
+    } catch (e) {
+      return sendJson(res, 400, { success: false, error: 'Geçersiz istek.' });
+    }
+  }
+
+  if (pathname === '/api/admin/logout' && req.method === 'POST') {
+    const authHeader = req.headers['authorization'] || '';
+    const token = authHeader.replace(/^Bearer\s+/i, '').trim();
+    if (token) activeAdminTokens.delete(token);
+    return sendJson(res, 200, { success: true });
+  }
+
+  if (pathname === '/api/admin/credentials' && req.method === 'POST') {
+    if (!verifyAdmin(req)) {
+      return sendJson(res, 401, { success: false, error: 'Yetkisiz erişim.' });
+    }
+    try {
+      const body = await parseBody(req);
+      const newUsername = String(body.username || '').trim();
+      const newPassword = String(body.password || '').trim();
+      if (!newUsername || newPassword.length < 6) {
+        return sendJson(res, 400, { success: false, error: 'Kullanıcı adı zorunludur ve şifre en az 6 karakter olmalıdır.' });
+      }
+      const current = readJson(SERVICES_FILE, {});
+      current.adminAuth = { username: newUsername, password: newPassword };
+      writeJson(SERVICES_FILE, current);
+      return sendJson(res, 200, { success: true, username: newUsername });
+    } catch (e) {
+      return sendJson(res, 400, { success: false, error: e.message });
+    }
+  }
+
   // 2. Serve Uploaded Media (/api/media/:filename)
   const mediaMatch = pathname.match(/^\/api\/media\/([a-zA-Z0-9_.-]+)$/);
   if (mediaMatch && req.method === 'GET') {
@@ -229,10 +292,26 @@ const server = http.createServer(async (req, res) => {
       referencesSettings: {},
       references: []
     });
-    return sendJson(res, 200, { success: true, ...data });
+    const isAdmin = verifyAdmin(req);
+    const safeData = { ...data };
+    delete safeData.adminAuth;
+
+    if (!isAdmin && safeData.tracking) {
+      safeData.tracking = {
+        ...safeData.tracking,
+        metaAccessToken: undefined
+      };
+    } else if (isAdmin) {
+      safeData.adminUsername = getAdminCredentials().username;
+    }
+
+    return sendJson(res, 200, { success: true, ...safeData });
   }
 
   if (pathname === '/api/services' && req.method === 'POST') {
+    if (!verifyAdmin(req)) {
+      return sendJson(res, 401, { success: false, error: 'Yetkisiz erişim. Lütfen yönetici girişi yapın.' });
+    }
     try {
       const body = await parseBody(req);
       const current = readJson(SERVICES_FILE, {});
@@ -249,7 +328,9 @@ const server = http.createServer(async (req, res) => {
         references: Array.isArray(body.references) ? body.references : current.references
       };
       writeJson(SERVICES_FILE, updated);
-      return sendJson(res, 200, { success: true, ...updated });
+      const safeUpdated = { ...updated };
+      delete safeUpdated.adminAuth;
+      return sendJson(res, 200, { success: true, ...safeUpdated });
     } catch (e) {
       return sendJson(res, 400, { success: false, error: e.message });
     }
@@ -301,6 +382,9 @@ const server = http.createServer(async (req, res) => {
 
   // 5. POST /api/references (Add new corporate reference logo to marquee band)
   if (pathname === '/api/references' && req.method === 'POST') {
+    if (!verifyAdmin(req)) {
+      return sendJson(res, 401, { success: false, error: 'Yetkisiz erişim. Lütfen yönetici girişi yapın.' });
+    }
     try {
       const body = await parseBody(req);
       const name = String(body.name || '').trim();
@@ -336,6 +420,9 @@ const server = http.createServer(async (req, res) => {
   // 6. DELETE /api/references/:id
   const refDelMatch = pathname.match(/^\/api\/references\/([a-zA-Z0-9_-]+)$/);
   if (refDelMatch && req.method === 'DELETE') {
+    if (!verifyAdmin(req)) {
+      return sendJson(res, 401, { success: false, error: 'Yetkisiz erişim. Lütfen yönetici girişi yapın.' });
+    }
     const id = refDelMatch[1];
     const current = readJson(SERVICES_FILE, {});
     current.references = (current.references || []).filter(r => r.id !== id);
@@ -401,8 +488,11 @@ const server = http.createServer(async (req, res) => {
     }
   }
 
-  // 8. GET /api/reservations
+  // 8. GET /api/reservations (Protected Admin Endpoint)
   if (pathname === '/api/reservations' && req.method === 'GET') {
+    if (!verifyAdmin(req)) {
+      return sendJson(res, 401, { success: false, error: 'Yetkisiz erişim. Lütfen yönetici girişi yapın.' });
+    }
     const reservations = readJson(RESERVATIONS_FILE, []);
     return sendJson(res, 200, { success: true, reservations });
   }
