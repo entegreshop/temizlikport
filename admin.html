@@ -11,16 +11,36 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            heading: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"Inter"', '"Plus Jakarta Sans"', 'sans-serif'],
+            heading: ['"Inter"', '"Space Grotesk"', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'monospace']
           }
         }
       }
     }
   </script>
+  <style>
+    body { background-color: #f1f3f6 !important; color: #1e293b !important; }
+    .entegre-silver-header {
+      background-color: #e9ecf1;
+      background-image: repeating-linear-gradient(-45deg, rgba(255,255,255,0.38) 0px, rgba(255,255,255,0.38) 14px, transparent 14px, transparent 28px);
+      border-bottom: 1px solid #d0d7e2;
+    }
+    .entegre-silver-topbar { background-color: #dfe4ec; border-bottom: 1px solid #cbd3df; }
+    .entegre-card { background: #ffffff; border-radius: 10px; border: 1px solid #e2e8f0; box-shadow: 0 1px 3px rgba(15,23,42,0.04); }
+    .help-circle { display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:9999px;border:1px solid #94a3b8;color:#64748b;font-size:10px;font-weight:700;cursor:help; }
+    .tp-v5-light .bg-slate-900, .tp-v5-light .bg-slate-900\/90, .tp-v5-light .bg-slate-900\/95 { background-color: #ffffff !important; color: #1e293b !important; }
+    .tp-v5-light .bg-slate-950, .tp-v5-light .bg-slate-800 { background-color: #f8fafc !important; color: #1e293b !important; }
+    .tp-v5-light .border-slate-800, .tp-v5-light .border-slate-700 { border-color: #e2e8f0 !important; }
+    .tp-v5-light .text-white:not(button) { color: #0f172a !important; }
+    .tp-v5-light .text-slate-300, .tp-v5-light .text-slate-200 { color: #334155 !important; }
+    .tp-v5-light .text-slate-400 { color: #64748b !important; }
+    .tp-v5-light input[type="text"], .tp-v5-light input[type="password"], .tp-v5-light input[type="number"], .tp-v5-light input[type="email"], .tp-v5-light textarea, .tp-v5-light select {
+      background-color: #ffffff !important; border-color: #cbd5e1 !important; color: #0f172a !important;
+    }
+  </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen antialiased">
+<body class="bg-[#f1f3f6] text-slate-800 min-h-screen antialiased">
 
   <!-- YÖNETİCİ GİRİŞ EKRANI (LOGIN VIEW) -->
   <div id="admin-login-view" class="min-h-screen flex items-center justify-center p-6 relative overflow-hidden">
@@ -81,36 +101,62 @@
     </div>
   </div>
 
-  <!-- YÖNETİM PANELİ ANA GÖRÜNÜMÜ (GİRİŞ YAPILINCA AÇILIR) -->
-  <div id="admin-dashboard-view" class="hidden">
+  <!-- YÖNETİM PANELİ ANA GÖRÜNÜMÜ (ENTEGRESHOP v5.2.1 GÜMÜŞ-GRİ) -->
+  <div id="admin-dashboard-view" class="hidden min-h-screen bg-[#f1f3f6]">
 
-  <!-- Header -->
-  <header class="border-b border-slate-800 bg-slate-900/90 backdrop-blur-md sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <div class="h-10 px-2.5 rounded-xl bg-white flex items-center justify-center shadow">
-          <img src="/images/temizlikport-icon.png" alt="TemizlikPort" class="h-8 w-auto object-contain" />
+  <!-- EntegreShop v5.2.1 Gümüş-Gri 2 Katmanlı Header -->
+  <header class="entegre-silver-header text-slate-900 sticky top-0 z-30 shadow-xs">
+    <div class="entegre-silver-topbar">
+      <div class="max-w-[1440px] mx-auto px-5 h-9 flex items-center justify-between text-xs gap-3">
+        <div class="flex items-center gap-3">
+          <span class="font-bold tracking-wide text-slate-700">Versiyon 5.2.1</span>
+          <span class="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-white/85 text-[10px] font-semibold text-emerald-700 border border-slate-300/80">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            GA4 &amp; Meta CAPI Senkronizasyonu Aktif
+          </span>
+          <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded bg-white/70 text-[10px] font-mono font-bold text-slate-700 border border-slate-300/70">temizlikport.com</span>
         </div>
-        <div>
-          <span class="font-bold font-heading text-white text-sm sm:text-base">TEMİZLİK<span class="text-sky-400">PORT</span> Control Center</span>
-          <span class="hidden sm:inline-block ml-2 px-2 py-0.5 rounded bg-sky-500/10 border border-sky-500/30 text-sky-400 font-mono text-[10px]">Fiyatlandırma &amp; Referans Motoru</span>
+        <div class="flex items-center gap-2">
+          <a href="/" target="_blank" class="h-6 px-3 rounded bg-white/90 hover:bg-white border border-slate-300 text-slate-700 text-[11px] font-semibold inline-flex items-center">Siteyi Görüntüle</a>
+          <a href="/blog" target="_blank" class="h-6 px-3 rounded bg-white/90 hover:bg-white border border-slate-300 text-slate-700 text-[11px] font-semibold inline-flex items-center">SEO Blog ↗</a>
+          <button onclick="saveAllAdminConfig(); saveTpMarketingModule();" class="h-6 px-3 rounded bg-[#10b981] hover:bg-emerald-600 text-white text-[11px] font-bold inline-flex items-center cursor-pointer">💾 Kaydet</button>
+          <button onclick="logoutAdmin()" class="h-6 px-2.5 rounded bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 text-[11px] font-bold inline-flex items-center cursor-pointer">Çıkış</button>
         </div>
       </div>
+    </div>
+    <div class="max-w-[1440px] mx-auto px-5 py-2.5 flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-center gap-3">
-        <a href="/" target="_blank" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-mono text-xs">
-          🌐 Siteyi Gör ↗
-        </a>
-        <button onclick="saveAllAdminConfig()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-mono text-xs font-bold shadow-lg shadow-emerald-600/25">
-          💾 Tüm Ayarları Kaydet
-        </button>
-        <button onclick="logoutAdmin()" class="px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/30 border border-rose-500/30 text-rose-300 font-mono text-xs font-bold">
-          🚪 Çıkış Yap
-        </button>
+        <div class="h-10 px-2.5 rounded-xl bg-white border border-slate-200 flex items-center justify-center shadow-2xs">
+          <img src="/images/temizlikport-icon.png" alt="TemizlikPort" class="h-7 w-auto object-contain" />
+        </div>
+        <div>
+          <span class="font-extrabold text-slate-900 text-base">TEMİZLİK<span class="text-[#1565c0]">PORT</span> Control Center</span>
+          <span class="hidden sm:inline-block ml-2 px-2 py-0.5 rounded bg-white/80 border border-slate-300 text-slate-700 font-mono text-[10px] font-bold">EntegreShop v5.2.1</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 text-xs font-bold">
+        <a href="#tp-marketing-12" class="px-3 py-2 rounded-lg bg-white border border-slate-300 text-[#1565c0] hover:bg-blue-50">🔍 Pazarlama &amp; Doğrulama (12)</a>
+        <a href="/sitemap.xml" target="_blank" class="px-3 py-2 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-50">Sitemap.xml ↗</a>
       </div>
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+  <main class="max-w-[1440px] mx-auto px-5 py-6 space-y-6 tp-v5-light">
+
+    <!-- ENTEGRESHOP v5.2.1 — 12-MODÜL PAZARLAMA VE DOĞRULAMA MERKEZİ -->
+    <section id="tp-marketing-12" class="space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-extrabold text-slate-900">Pazarlama ve Doğrulama (Google, Meta, Yandex, Robots.txt, LLMs.txt &amp; Dosyalar)</h2>
+          <p class="text-xs text-slate-500">Arama motoru doğrulama kodları ve pikseller doğrudan sunucu tarafında (SSR) temizlikport.com HTML'ine işlenir.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="tpMktSaveToast" class="hidden px-2.5 py-1 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold">✓ Kaydedildi ve Canlıya Alındı</span>
+          <button type="button" onclick="saveTpMarketingModule()" class="px-4 py-2 rounded-lg bg-[#10b981] hover:bg-emerald-600 text-white text-xs font-extrabold cursor-pointer">✓ Pazarlama Ayarlarını Kaydet</button>
+        </div>
+      </div>
+      <div id="tpMarketingRoot" class="entegre-card p-6 text-xs text-slate-500">Pazarlama ve Doğrulama modülü yükleniyor...</div>
+    </section>
 
     <!-- Bildirim Kutusu -->
     <div id="admin-toast" class="hidden p-4 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-mono flex items-center justify-between">
@@ -479,6 +525,7 @@
       document.getElementById('admin-login-view').classList.add('hidden');
       document.getElementById('admin-dashboard-view').classList.remove('hidden');
       loadAdminData();
+      if (typeof loadTpMarketingModule === 'function') loadTpMarketingModule();
     }
 
     async function logoutAdmin() {
@@ -802,9 +849,147 @@
       loadAdminData();
     }
 
+    // =========================================================================
+    // ENTEGRESHOP v5.2.1 — 12-MODÜL PAZARLAMA VE DOĞRULAMA MOTORU (TEMİZLİKPORT)
+    // =========================================================================
+    let TP_MKT = null;
+    let activeTpMktNav = 'searchEngines';
+
+    function tpMktEsc(s) {
+      return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function tpMktSwitch(on, code) {
+      return `<button type="button" onclick="${code}" style="width:42px;height:22px;border-radius:9999px;background:${on ? '#10b981' : '#cbd5e1'};border:none;position:relative;cursor:pointer;flex-shrink:0;"><span style="position:absolute;top:2px;left:${on ? '22px' : '2px'};width:18px;height:18px;border-radius:9999px;background:#ffffff;box-shadow:0 1px 2px rgba(0,0,0,0.2);"></span></button>`;
+    }
+
+    async function loadTpMarketingModule() {
+      try {
+        const res = await fetch('/api/settings/marketing', { headers: authHeaders() });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data.success && data.marketing) {
+          TP_MKT = data.marketing;
+          renderTpMarketingModule();
+        }
+      } catch (e) {}
+    }
+
+    async function saveTpMarketingModule() {
+      if (!TP_MKT) return;
+      try {
+        const res = await fetch('/api/settings/marketing', {
+          method: 'PUT',
+          headers: authHeaders({ 'Content-Type': 'application/json' }),
+          body: JSON.stringify({ marketing: TP_MKT })
+        });
+        const data = await res.json();
+        if (data.success) {
+          const toast = document.getElementById('tpMktSaveToast');
+          if (toast) { toast.classList.remove('hidden'); setTimeout(() => toast.classList.add('hidden'), 3200); }
+          renderTpMarketingModule();
+        }
+      } catch (e) {}
+    }
+
+    function uploadTpVfFile(ev) {
+      const file = ev.target.files?.[0];
+      if (!file || !TP_MKT) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (!Array.isArray(TP_MKT.verificationFiles)) TP_MKT.verificationFiles = [];
+        TP_MKT.verificationFiles.push({ fileName: file.name, content: String(reader.result || '') });
+        renderTpMarketingModule();
+      };
+      reader.readAsText(file, 'utf-8');
+    }
+
+    function addTpVfManual() {
+      const fn = (document.getElementById('tpNewVfName')?.value || '').trim();
+      const ct = (document.getElementById('tpNewVfContent')?.value || '').trim();
+      if (!fn || !ct) return alert('Dosya adı ve içeriğini girin');
+      if (!Array.isArray(TP_MKT.verificationFiles)) TP_MKT.verificationFiles = [];
+      TP_MKT.verificationFiles.push({ fileName: fn.replace(/^\/+/, ''), content: ct });
+      renderTpMarketingModule();
+    }
+
+    function renderTpMarketingModule() {
+      const root = document.getElementById('tpMarketingRoot');
+      if (!root || !TP_MKT) return;
+      const m = TP_MKT;
+      const dom = 'temizlikport.com';
+      const infoBox = (txt) => `<div style="background:#f1f4f9;border-radius:6px;padding:12px 16px;font-size:12px;color:#475569;line-height:1.55;margin-bottom:18px;">${txt}</div>`;
+      const fieldLbl = (txt) => `<label class="block text-[12px] font-semibold text-slate-800 mb-1.5">${txt}</label>`;
+
+      const navItems = [
+        { key: 'searchEngines', icon: '🔍', label: 'Arama Motorları', dot: m.searchEngines?.enabled !== false },
+        { key: 'facebookPixel', icon: '🔵', label: 'Facebook Pixel', dot: Boolean(m.facebookPixel?.pixelId) },
+        { key: 'googleAnalytics', icon: '📊', label: 'Google Analytics', dot: Boolean(m.googleAnalytics?.enabled) },
+        { key: 'googleAds', icon: '🔺', label: 'Google Ads', dot: Boolean(m.googleAds?.enabled) },
+        { key: 'gtm', icon: '🏷️', label: 'Google Tag Manager', dot: Boolean(m.gtm?.enabled) },
+        { key: 'openaiAds', icon: '✳️', label: 'OpenAI Ads', dot: Boolean(m.openaiAds?.enabled) },
+        { key: 'tiktokPixel', icon: '🎵', label: 'TikTok Pixel', dot: Boolean(m.tiktokPixel?.enabled) },
+        { key: 'yandexMetrika', icon: '📈', label: 'Yandex Metrika', dot: Boolean(m.yandexMetrika?.enabled) },
+        { key: 'robotsTxt', icon: '🤖', label: 'Robots.txt', dot: m.robotsTxt?.enabled !== false },
+        { key: 'llmsTxt', icon: '🧠', label: 'LLMs.txt', dot: m.llmsTxt?.enabled !== false },
+        { key: 'scripts', icon: '💻', label: 'Scriptler', dot: m.scripts?.enabled !== false },
+        { key: 'files', icon: '📄', label: 'Dosyalar', dot: (m.verificationFiles || []).length > 0 }
+      ];
+
+      let panelHtml = '';
+      if (activeTpMktNav === 'searchEngines') {
+        const se = m.searchEngines || (m.searchEngines = { enabled: true });
+        const rows = [
+          { key: 'google', label: 'Google Doğrulama Kodu', ph: 'Google Search Console kodunu veya meta etiketini yapıştırın', meta: 'google-site-verification' },
+          { key: 'facebook', label: 'Facebook Doğrulama Kodu', ph: 'Meta Business domain doğrulama kodunu yapıştırın', meta: 'facebook-domain-verification' },
+          { key: 'yandex', label: 'Yandex Doğrulama Kodu', ph: 'Yandex Webmaster kodunu yapıştırın', meta: 'yandex-verification' },
+          { key: 'bing', label: 'Bing Doğrulama Kodu', ph: 'Bing Webmaster Tools kodunu yapıştırın', meta: 'msvalidate.01' },
+          { key: 'pinterest', label: 'Pinterest Doğrulama Kodu', ph: 'Pinterest doğrulama kodunu yapıştırın', meta: 'p:domain_verify' },
+          { key: 'alexa', label: 'Alexa Doğrulama Kodu', ph: 'Alexa doğrulama kodunu yapıştırın', meta: 'alexaVerifyID' }
+        ];
+        panelHtml = `<h3 class="text-[15px] font-bold text-slate-900 mb-3">Arama Motorları</h3>${infoBox('temizlikport.com sitenizin Google, Facebook, Yandex, Bing, Alexa ve Pinterest platformlarında doğrulanmasını sağlar.')}<div class="mb-4">${tpMktSwitch(se.enabled !== false, "TP_MKT.searchEngines.enabled=!(TP_MKT.searchEngines.enabled!==false); renderTpMarketingModule();")}</div><div class="space-y-4">${rows.map(r => `<div>${fieldLbl(r.label)}<input type="text" value="${tpMktEsc(se[r.key] || '')}" placeholder="${r.ph}" oninput="TP_MKT.searchEngines['${r.key}']=this.value;" class="w-full h-9 px-3 rounded border border-slate-300 text-xs bg-white" /><div class="mt-1 font-mono text-[10.5px] text-slate-500">&lt;meta name="${r.meta}" content="<strong>DOĞRULAMA KODU</strong>" /&gt;</div></div>`).join('')}</div>`;
+      } else if (activeTpMktNav === 'facebookPixel') {
+        const fb = m.facebookPixel || (m.facebookPixel = { enabled: true });
+        panelHtml = `<h3 class="text-[15px] font-bold text-slate-900 mb-3">Facebook Pixel &amp; CAPI</h3>${infoBox('Meta Pixel ve sunucu taraflı Conversions API ayarları.')}<div class="mb-4">${tpMktSwitch(fb.enabled !== false, "TP_MKT.facebookPixel.enabled=!(TP_MKT.facebookPixel.enabled!==false); renderTpMarketingModule();")}</div><div class="space-y-3"><div>${fieldLbl('Facebook Pixel ID')}<input type="text" value="${tpMktEsc(fb.pixelId || '')}" oninput="TP_MKT.facebookPixel.pixelId=this.value;" class="w-full h-9 px-3 rounded border border-slate-300 font-mono text-xs bg-white" /></div><div>${fieldLbl('CAPI Access Token')}<textarea rows="3" oninput="TP_MKT.facebookPixel.capiAccessToken=this.value;" class="w-full p-2.5 rounded border border-slate-300 font-mono text-xs bg-white">${tpMktEsc(fb.capiAccessToken || '')}</textarea></div><div>${fieldLbl('Test Event Code')}<input type="text" value="${tpMktEsc(fb.testEventCode || '')}" oninput="TP_MKT.facebookPixel.testEventCode=this.value;" class="w-full h-9 px-3 rounded border border-slate-300 font-mono text-xs bg-white" /></div></div>`;
+      } else if (activeTpMktNav === 'googleAnalytics') {
+        const ga = m.googleAnalytics || (m.googleAnalytics = { enabled: false });
+        panelHtml = `<h3 class="text-[15px] font-bold text-slate-900 mb-3">Google Analytics 4 (GA4)</h3><div class="mb-4">${tpMktSwitch(Boolean(ga.enabled), "TP_MKT.googleAnalytics.enabled=!TP_MKT.googleAnalytics.enabled; renderTpMarketingModule();")}</div><div>${fieldLbl('GA4 Ölçüm Kimliği')}<input type="text" value="${tpMktEsc(ga.measurementId || '')}" placeholder="G-XXXXXXXXXX" oninput="TP_MKT.googleAnalytics.measurementId=this.value;" class="w-full h-9 px-3 rounded border border-slate-300 font-mono text-xs bg-white" /></div>`;
+      } else if (activeTpMktNav === 'googleAds') {
+        const gads = m.googleAds || (m.googleAds = { enabled: false });
+        panelHtml = `<h3 class="text-[15px] font-bold text-slate-900 mb-3">Google Ads Dönüşüm</h3><div class="mb-4">${tpMktSwitch(Boolean(gads.enabled), "TP_MKT.googleAds.enabled=!TP_MKT.googleAds.enabled; renderTpMarketingModule();")}</div><div class="space-y-3"><div>${fieldLbl('Conversion ID')}<input type="text" value="${tpMktEsc(gads.conversionId || '')}" placeholder="AW-XXXXXXXXX" oninput="TP_MKT.googleAds.conversionId=this.value;" class="w-full h-9 px-3 rounded border border-slate-300 font-mono text-xs bg-white" /></div><div>${fieldLbl('Teklif Dönüşüm Etiketi')}<input type="text" value="${tpMktEsc(gads.purchaseLabel || '')}" oninput="TP_MKT.googleAds.purchaseLabel=this.value;" class="w-full h-9 px-3 rounded border border-slate-300 font-mono text-xs bg-white" /></div></div>`;
+      } else if (activeTpMktNav === 'gtm') {
+        const gtm = m.gtm || (m.gtm = { enabled: false });
+        panelHtml = `<h3 class="text-[15px] font-bold text-slate-900 mb-3">Google Tag Manager</h3><div class="mb-4">${tpMktSwitch(Boolean(gtm.enabled), "TP_MKT.gtm.enabled=!TP_MKT.gtm.enabled; renderTpMarketingModule();")}</div><div>${fieldLbl('GTM Container ID')}<input type="text" value="${tpMktEsc(gtm.containerId || '')}" placeholder="GTM-XXXXXXX" oninput="TP_MKT.gtm.containerId=this.value;" class="w-full h-9 px-3 rounded border border-slate-300 font-mono text-xs bg-white" /></div>`;
+      } else if (activeTpMktNav === 'openaiAds') {
+        const oai = m.openaiAds || (m.openaiAds = { enabled: false });
+        panelHtml = `<h3 class="text-[15px] font-bold text-slate-900 mb-3">OpenAI Ads</h3><div class="mb-4">${tpMktSwitch(Boolean(oai.enabled), "TP_MKT.openaiAds.enabled=!TP_MKT.openaiAds.enabled; renderTpMarketingModule();")}</div><div>${fieldLbl('OpenAI Pixel ID')}<input type="text" value="${tpMktEsc(oai.pixelId || '')}" oninput="TP_MKT.openaiAds.pixelId=this.value;" class="w-full h-9 px-3 rounded border border-slate-300 font-mono text-xs bg-white" /></div>`;
+      } else if (activeTpMktNav === 'tiktokPixel') {
+        const tt = m.tiktokPixel || (m.tiktokPixel = { enabled: false });
+        panelHtml = `<h3 class="text-[15px] font-bold text-slate-900 mb-3">TikTok Pixel</h3><div class="mb-4">${tpMktSwitch(Boolean(tt.enabled), "TP_MKT.tiktokPixel.enabled=!TP_MKT.tiktokPixel.enabled; renderTpMarketingModule();")}</div><div>${fieldLbl('TikTok Pixel ID')}<input type="text" value="${tpMktEsc(tt.pixelId || '')}" oninput="TP_MKT.tiktokPixel.pixelId=this.value;" class="w-full h-9 px-3 rounded border border-slate-300 font-mono text-xs bg-white" /></div>`;
+      } else if (activeTpMktNav === 'yandexMetrika') {
+        const ym = m.yandexMetrika || (m.yandexMetrika = { enabled: false });
+        panelHtml = `<h3 class="text-[15px] font-bold text-slate-900 mb-3">Yandex Metrika</h3><div class="mb-4">${tpMktSwitch(Boolean(ym.enabled), "TP_MKT.yandexMetrika.enabled=!TP_MKT.yandexMetrika.enabled; renderTpMarketingModule();")}</div><div>${fieldLbl('Sayaç ID')}<input type="text" value="${tpMktEsc(ym.counterId || '')}" oninput="TP_MKT.yandexMetrika.counterId=this.value;" class="w-full h-9 px-3 rounded border border-slate-300 font-mono text-xs bg-white" /></div>`;
+      } else if (activeTpMktNav === 'robotsTxt') {
+        const rb = m.robotsTxt || (m.robotsTxt = { enabled: true, content: '' });
+        panelHtml = `<div class="flex items-center justify-between mb-3"><h3 class="text-[15px] font-bold text-slate-900">Robots.txt</h3><a href="/robots.txt" target="_blank" class="text-xs font-bold text-[#1565c0] underline">/robots.txt ↗</a></div><div class="mb-4">${tpMktSwitch(rb.enabled !== false, "TP_MKT.robotsTxt.enabled=!(TP_MKT.robotsTxt.enabled!==false); renderTpMarketingModule();")}</div><textarea rows="9" oninput="TP_MKT.robotsTxt.content=this.value;" class="w-full p-3 rounded border border-slate-300 font-mono text-xs bg-white">${tpMktEsc(rb.content || '')}</textarea>`;
+      } else if (activeTpMktNav === 'llmsTxt') {
+        const ll = m.llmsTxt || (m.llmsTxt = { enabled: true, content: '' });
+        panelHtml = `<div class="flex items-center justify-between mb-3"><h3 class="text-[15px] font-bold text-slate-900">LLMs.txt</h3><a href="/llms.txt" target="_blank" class="text-xs font-bold text-[#1565c0] underline">/llms.txt ↗</a></div><div class="mb-4">${tpMktSwitch(ll.enabled !== false, "TP_MKT.llmsTxt.enabled=!(TP_MKT.llmsTxt.enabled!==false); renderTpMarketingModule();")}</div><textarea rows="9" oninput="TP_MKT.llmsTxt.content=this.value;" class="w-full p-3 rounded border border-slate-300 font-mono text-xs bg-white">${tpMktEsc(ll.content || '')}</textarea>`;
+      } else if (activeTpMktNav === 'scripts') {
+        const sc = m.scripts || (m.scripts = { enabled: true });
+        panelHtml = `<h3 class="text-[15px] font-bold text-slate-900 mb-3">Özel Scriptler (Head / Body)</h3><div class="mb-4">${tpMktSwitch(sc.enabled !== false, "TP_MKT.scripts.enabled=!(TP_MKT.scripts.enabled!==false); renderTpMarketingModule();")}</div><div class="space-y-3"><div>${fieldLbl('Head Kodu')}<textarea rows="3" oninput="TP_MKT.scripts.head=this.value;" class="w-full p-2.5 rounded border border-slate-300 font-mono text-xs bg-white">${tpMktEsc(sc.head || '')}</textarea></div><div>${fieldLbl('Body Sonu Kodu')}<textarea rows="3" oninput="TP_MKT.scripts.bodyEnd=this.value;" class="w-full p-2.5 rounded border border-slate-300 font-mono text-xs bg-white">${tpMktEsc(sc.bodyEnd || '')}</textarea></div></div>`;
+      } else {
+        const vfs = m.verificationFiles || [];
+        panelHtml = `<div class="flex items-center justify-between mb-3"><h3 class="text-[15px] font-bold text-slate-900">Doğrulama Dosyaları</h3><label class="px-3 py-1.5 rounded bg-[#1565c0] text-white text-xs font-bold cursor-pointer"><input type="file" accept=".html,.txt,.xml,.json" onchange="uploadTpVfFile(event)" class="hidden" />📤 Dosya Yükle</label></div><div class="grid sm:grid-cols-3 gap-2 mb-4"><input type="text" id="tpNewVfName" placeholder="google123.html" class="h-9 px-3 rounded border border-slate-300 font-mono text-xs bg-white" /><input type="text" id="tpNewVfContent" placeholder="google-site-verification: ..." class="h-9 px-3 rounded border border-slate-300 font-mono text-xs bg-white" /><button type="button" onclick="addTpVfManual()" class="h-9 rounded bg-slate-900 text-white text-xs font-bold cursor-pointer">+ Ekle</button></div><div class="space-y-1.5 text-xs">${vfs.length === 0 ? '<div class="text-slate-400">Henüz dosya yok.</div>' : vfs.map((f, i) => `<div class="flex items-center justify-between p-2 rounded bg-slate-50 border border-slate-200"><a href="/${tpMktEsc(f.fileName)}" target="_blank" class="font-mono font-bold text-[#1565c0]">https://${dom}/${tpMktEsc(f.fileName)} ↗</a><button type="button" onclick="TP_MKT.verificationFiles.splice(${i},1); renderTpMarketingModule();" class="text-red-600 font-bold cursor-pointer">Sil</button></div>`).join('')}</div>`;
+      }
+
+      root.innerHTML = `<div class="flex flex-col md:flex-row items-start gap-5"><div class="w-full md:w-[240px] shrink-0 border border-slate-200 rounded-lg overflow-hidden bg-white">${navItems.map((it, idx) => { const sel = activeTpMktNav === it.key; return `<button type="button" onclick="activeTpMktNav='${it.key}'; renderTpMarketingModule();" style="width:100%;display:flex;align-items:center;justify-content:space-between;padding:11px 14px;background:${sel ? '#ebf3fe' : '#ffffff'};border:none;border-left:${sel ? '3px solid #2563eb' : '3px solid transparent'};border-bottom:${idx === navItems.length - 1 ? 'none' : '1px solid #f1f5f9'};color:${sel ? '#1e3a8a' : '#1e293b'};font-size:12.5px;font-weight:${sel ? '700' : '600'};cursor:pointer;text-align:left;"><span style="display:inline-flex;align-items:center;gap:8px;"><span>${it.icon}</span><span>${it.label}</span></span><span style="display:inline-flex;align-items:center;gap:6px;">${it.dot ? '<span style="width:7px;height:7px;border-radius:9999px;background:#10b981;display:inline-block;"></span>' : ''}<span>›</span></span></button>`; }).join('')}</div><div class="flex-1 min-w-0 w-full">${panelHtml}</div></div>`;
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       if (adminToken) {
         showAdminDashboard();
+        loadTpMarketingModule();
       }
     });
   </script>

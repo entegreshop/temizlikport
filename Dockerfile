@@ -9,6 +9,7 @@ ENV PORT=3000
 # Copy application files
 COPY package.json ./
 COPY server.js ./
+COPY blog-posts.js ./
 COPY index.html ./
 COPY admin.html ./
 COPY astro.config.mjs ./
